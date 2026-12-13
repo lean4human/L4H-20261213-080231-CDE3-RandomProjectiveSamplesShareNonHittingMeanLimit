@@ -9,5 +9,35 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-080231-CDE3-RandomProjectiveSamplesShareNonHittingMeanLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a0887df7decdd9ab806fa83d4b81e600ab7a06a8fcd65349a7c8a8c535861f00",
+      "source": {
+        "revision": "995ddc17120b77a7aad626b4accc8698cbd28532",
+        "path": "README.md",
+        "sha256": "b97b3923e6e572b91faa29b3d477878fc2a22964958cc9ea43db06e9857bd5d2",
+        "authors": [
+          "Sophie Huczynska",
+          "Lukas Klawuhn",
+          "Maura B. Paterson"
+        ],
+        "locator": "Section Five, Open Problem Three, page thirty-four.",
+        "prior_credit": "Sophie Huczynska, Lukas Klawuhn, and Maura B. Paterson posed both sampling questions and suggested a common constant. Trureturing proved the exact means and the common limit, twice the reciprocal of Euler’s number."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $q$ be a prime power and write $\\mathrm{PG}(2,q)$ for the projective plane over $\\mathbb F_q$. For a point set $D$ in this plane, let $u_0(D)$ count the projective lines disjoint from $D$.\n\nConsider two random samples:\n\n1. A set $D_q$ chosen uniformly from all subsets of $\\mathrm{PG}(2,q)$ with exactly $q+1$ points.\n2. The set $S_f=\\{[x:f(x):1]\\mid x\\in\\mathbb F_q\\}\\cup\\{[0:1:0]\\}$, with $f$ chosen uniformly from all functions $\\mathbb F_q\\to\\mathbb F_q$.\n\nAs $q\\to\\infty$ through prime powers, do $\\mathbb E[u_0(D_q)]/\\binom{q}{2}$ and $\\mathbb E[u_0(S_f)]/\\binom{q}{2}$ converge? Determine the limiting constant for each model and whether the constants agree.",
+          "title": "Asymptotic mean non-hitting indices in finite projective planes",
+          "value": "The result determines the leading mean for two natural sampling models in finite projective geometry and establishes that they have the same limiting constant after normalization."
+        },
+        "zh": {
+          "statement": "设 $q$ 为素数幂，记 $\\mathrm{PG}(2,q)$ 为有限域 $\\mathbb F_q$ 上的射影平面。对该平面中的点集 $D$，以 $u_0(D)$ 表示与 $D$ 不相交的射影直线条数。\n\n考虑两种随机抽样：\n\n1. 从 $\\mathrm{PG}(2,q)$ 中恰含 $q+1$ 个点的所有子集中均匀抽取点集 $D_q$。\n2. 从所有函数 $\\mathbb F_q\\to\\mathbb F_q$ 中均匀抽取 $f$，取点集 $S_f=\\{[x:f(x):1]\\mid x\\in\\mathbb F_q\\}\\cup\\{[0:1:0]\\}$。\n\n在素数幂范围内令 $q\\to\\infty$。$\\mathbb E[u_0(D_q)]/\\binom{q}{2}$ 与 $\\mathbb E[u_0(S_f)]/\\binom{q}{2}$ 是否收敛？求出两种模型各自的极限常数，并确定二者是否相同。",
+          "title": "有限射影平面中不相交指数的渐近均值",
+          "value": "该结果确定了有限射影几何中两种抽样模型的期望主项，并说明两种模型经归一化后具有相同的极限常数。"
+        }
+      }
+    }
+  }
 }
