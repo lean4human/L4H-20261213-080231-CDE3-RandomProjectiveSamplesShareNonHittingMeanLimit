@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a0887df7decdd9ab806fa83d4b81e600ab7a06a8fcd65349a7c8a8c535861f00",
-      "source": {
-        "revision": "995ddc17120b77a7aad626b4accc8698cbd28532",
-        "path": "README.md",
-        "sha256": "b97b3923e6e572b91faa29b3d477878fc2a22964958cc9ea43db06e9857bd5d2",
-        "authors": [
-          "Sophie Huczynska",
-          "Lukas Klawuhn",
-          "Maura B. Paterson"
-        ],
-        "locator": "Section Five, Open Problem Three, page thirty-four.",
-        "prior_credit": "Sophie Huczynska, Lukas Klawuhn, and Maura B. Paterson posed both sampling questions and suggested a common constant. Trureturing proved the exact means and the common limit, twice the reciprocal of Euler’s number."
-      },
       "reading": {
         "en": {
           "statement": "Let $q$ be a prime power and write $\\mathrm{PG}(2,q)$ for the projective plane over $\\mathbb F_q$. For a point set $D$ in this plane, let $u_0(D)$ count the projective lines disjoint from $D$.\n\nConsider two random samples:\n\n1. A set $D_q$ chosen uniformly from all subsets of $\\mathrm{PG}(2,q)$ with exactly $q+1$ points.\n2. The set $S_f=\\{[x:f(x):1]\\mid x\\in\\mathbb F_q\\}\\cup\\{[0:1:0]\\}$, with $f$ chosen uniformly from all functions $\\mathbb F_q\\to\\mathbb F_q$.\n\nAs $q\\to\\infty$ through prime powers, do $\\mathbb E[u_0(D_q)]/\\binom{q}{2}$ and $\\mathbb E[u_0(S_f)]/\\binom{q}{2}$ converge? Determine the limiting constant for each model and whether the constants agree.",
@@ -37,7 +23,45 @@
           "title": "有限射影平面中不相交指数的渐近均值",
           "value": "该结果确定了有限射影几何中两种抽样模型的期望主项，并说明两种模型经归一化后具有相同的极限常数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Every finite field has order at least two, so normalization is positive even at the smallest field. The adjoined point lies on every vertical line and on the line at infinity, so none of those lines is external in the function model.",
+        "correspondence": {
+          "conclusion": "Both normalized real expectations tend to twice the reciprocal of the base of the natural logarithm. This gives existence, the actual value, and equality of the two constants.",
+          "correspondence": "Homogeneous coefficient classes represent projective lines. Orthogonality expresses incidence, the two finite sample types carry equal weights, and normalization divides by half the product of the field order and its predecessor before taking the real limits.",
+          "definitions": "Definitions One dot Three and One dot Four count all projective lines missing the sample. The graph construction on the same page adds the point common to vertical lines, which also lies on the line at infinity.",
+          "hypotheses": "The prime-power parameter is the order of a finite field. The first sample is uniform over unordered sets of the prescribed size and the second over every function of the field into itself. Only families with orders tending to infinity enter the limit.",
+          "reviewer": "site-review-0ut-5xQnAWiQmmw6rztklzyfFQzkex0eaE-0G6_9MGY",
+          "scope": "The target covers both sampling models and their comparison in Open Problem Three. The question about gaps at the top of the spectrum is Open Problem Two. The finite mean identities occur in the later proof.",
+          "source_statement": "Open Problem Three in Section Five of the version dated October thirty-first, 2025 asks for the limiting constant for random point sets, repeats the question for function graphs, and asks whether the constants coincide."
+        },
+        "dependencies": "The frozen target imports Mathlib for projectivization, finite sets and sums, and real limits. Its source meaning follows from the paper's geometric definitions. The fixed Trureturing declaration is separate evidence for the positive proof direction.",
+        "domains": "The two type universes accommodate an index type and the finite fields, respectively. Each field supplies a projective plane of points and homogeneous line equations, and a function model with the same field as domain and codomain.",
+        "evidence": {
+          "audit_sha256": "49e1a4cd05e2500dfa6d98e2b3940cf242ff0a994b9d6699e331f99299f1e42e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8d5636fef611dc2cb47b2b99a0dc4f73674626de40b0d5c5db1518870834ad51"
+        },
+        "nonvacuity": "The projective plane has more points than a prescribed point sample needs. Constant functions give samples in the second law. A family of prime fields of increasing orders gives a nonvacuous instance of the limit.",
+        "preparer": "site-publication-995ddc17120b77a7aad626b4accc8698cbd28532",
+        "reviewer": "site-review-0ut-5xQnAWiQmmw6rztklzyfFQzkex0eaE-0G6_9MGY",
+        "source_sha256": "b97b3923e6e572b91faa29b3d477878fc2a22964958cc9ea43db06e9857bd5d2",
+        "target_digest": "a0887df7decdd9ab806fa83d4b81e600ab7a06a8fcd65349a7c8a8c535861f00"
+      },
+      "source": {
+        "authors": [
+          "Sophie Huczynska",
+          "Lukas Klawuhn",
+          "Maura B. Paterson"
+        ],
+        "locator": "Section Five, Open Problem Three, page thirty-four.",
+        "path": "README.md",
+        "prior_credit": "Sophie Huczynska, Lukas Klawuhn, and Maura B. Paterson posed both sampling questions and suggested a common constant. Trureturing proved the exact means and the common limit, twice the reciprocal of Euler’s number.",
+        "revision": "995ddc17120b77a7aad626b4accc8698cbd28532",
+        "sha256": "b97b3923e6e572b91faa29b3d477878fc2a22964958cc9ea43db06e9857bd5d2"
+      },
+      "state": "ready",
+      "target_digest": "a0887df7decdd9ab806fa83d4b81e600ab7a06a8fcd65349a7c8a8c535861f00"
     }
   }
 }
