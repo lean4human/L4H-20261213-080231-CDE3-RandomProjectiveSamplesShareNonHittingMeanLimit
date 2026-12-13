@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Projectivization excludes the zero triple, and the same construction applies in characteristic two.",
+      "clause": "projective-plane",
+      "conclusion": "The type of projective points is the classical plane over the field of the stated order.",
+      "definitions": "A projective point is a nonzero triple over the field modulo multiplication by a nonzero scalar.",
+      "dependencies": "The projectivization type takes the coordinate vector space with three coordinates from Mathlib.",
+      "hypotheses": "The field has finite order and is nontrivial, so its order is a prime power.",
+      "nonvacuity": "Prime fields already furnish projective planes of arbitrarily large order.",
+      "quantifiers": "Each member of the field family carries its own field structure and finite enumeration.",
+      "scope_and_credit": "The homogeneous coordinate model is described in Section One dot One of the original paper on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lines at infinity and vertical lines are in the line enumeration along with all other lines.",
+      "clause": "external-lines",
+      "conclusion": "A line contributes one to the count precisely when there is no incident point in the sample.",
+      "definitions": "Each nonzero homogeneous coefficient triple represents its line up to nonzero scaling. Orthogonality is the vanishing of the homogeneous equation.",
+      "dependencies": "Mathlib supplies projective orthogonality and the finite filter and cardinality used to implement the count.",
+      "hypotheses": "The sample consists of points of the same projective plane as the coefficient classes used for the lines.",
+      "nonvacuity": "A projective line has points outside it, so the test permits actual missing lines for suitable samples.",
+      "quantifiers": "The filter ranges over every homogeneous line class and tests every point in the given finite set.",
+      "scope_and_credit": "Definitions One dot Three and One dot Four on page two give the external-line definition and the non-hitting index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest field has a seven-point plane, which admits subsets of the requested size of three.",
+      "clause": "point-sampling",
+      "conclusion": "The rational mean averages the external-line count on the actual point set carried by each sample.",
+      "definitions": "The powerset of fixed cardinality represents unordered collections of distinct projective points.",
+      "dependencies": "The frozen fragment uses the projective point instance, the cardinality-restricted powerset and the uniform mean.",
+      "hypotheses": "All projective points are available and each subset of the required size has equal weight.",
+      "nonvacuity": "The plane has the square of the field order plus the field order plus one points, enough to form the prescribed subsets.",
+      "quantifiers": "The finite average ranges over every subset of exactly one more point than the order of the field.",
+      "scope_and_credit": "This is the first random model in the original Open Problem Three, with the uniform law made explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The final coordinate makes graph points distinct from the infinity point. Distinct inputs give distinct graph points even for constant functions.",
+      "clause": "function-graph",
+      "conclusion": "The mapped graph together with the inserted infinity point gives precisely the projective set in the question.",
+      "definitions": "The graph uses the input, its function value, and a final coordinate of one. The inserted point has coordinates zero, one and zero.",
+      "dependencies": "The target uses projective representatives, an injective finite map of the domain, and insertion of a single point.",
+      "hypotheses": "The domain and codomain are the same finite field, and the chosen coordinates always give nonzero triples.",
+      "nonvacuity": "Every field is inhabited, so graph points and the added point exist even in the smallest admissible field.",
+      "quantifiers": "For each selected function the mapped finite set contains a graph point for every field element.",
+      "scope_and_credit": "The formula on page two of the original paper specifies this graph and this choice of infinity point.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Functions need no injectivity or degree restriction, so constant functions are included.",
+      "clause": "function-sampling",
+      "conclusion": "The function expectation is the average external-line count evaluated after adjoining the common infinity point.",
+      "definitions": "Each outcome of the function law is a function, and its statistic is the external-line count of its projective graph.",
+      "dependencies": "The definition applies the same uniform mean and external-line count to the finite function type and graph construction.",
+      "hypotheses": "The finite field gives finite domain and codomain, so the function space is finite and admits the uniform law.",
+      "nonvacuity": "The space of functions is nonempty because a map with constant value zero always exists.",
+      "quantifiers": "The average ranges over all maps from the entire field to itself.",
+      "scope_and_credit": "The last sentences of Open Problem Three explicitly repeat the question for sets obtained from field functions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sampling without replacement is encoded by sets of fixed size. Repeated function values at different inputs remain allowed.",
+      "clause": "uniform-weighting",
+      "conclusion": "The finite sum is exactly the rational expected external-line count under either uniform law.",
+      "definitions": "The coefficient of each external-line count is the reciprocal of the number of possible samples.",
+      "dependencies": "The mean uses the sample type's finite cardinality, rational casting, and an indexed finite sum.",
+      "hypotheses": "The two instances used here have nonempty finite outcome spaces, so their uniform weights are defined as probabilities.",
+      "nonvacuity": "There are as many function outcomes as the field order raised to itself, and there is at least one point sample of the specified size.",
+      "quantifiers": "The sum contains one term for each member of the relevant finite sample type.",
+      "scope_and_credit": "The frozen English and Chinese texts make the natural uniform laws explicit for the two models posed by the original authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The line at infinity is distinct from the affine vertical lines and meets the graph sample at its inserted point.",
+      "clause": "lines-through-infinity-point",
+      "conclusion": "Substituting the inserted point satisfies each of those equations, so the external-line predicate rejects each of those lines.",
+      "definitions": "The inserted projective representative has second coordinate one and the other two coordinates zero.",
+      "dependencies": "The coordinate triple in this fragment and the orthogonality test in the external-line fragment give the claimed exclusion.",
+      "hypotheses": "The vertical lines have equations involving only the first and third coordinates, and the line at infinity has third coordinate zero.",
+      "nonvacuity": "These incident lines occur in each finite projective plane, including at the smallest field order.",
+      "quantifiers": "Every vertical projective line and the unique line at infinity contain the point that the function model inserts.",
+      "scope_and_credit": "The original paper explains this incidence on page two. The equality of the two non-hitting counts appears in Theorem One dot Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator is positive at every admissible field order, including order two. The conclusion concerns the asymptotic limit.",
+      "clause": "normalized-limits",
+      "conclusion": "The conjunction gives convergence for both models to twice the reciprocal of the natural logarithm base, thereby establishing existence, both values, and agreement.",
+      "definitions": "Normalization divides the real cast of each expected external-line count by the binomial coefficient for choosing two elements from the field.",
+      "dependencies": "Mathlib provides real casting, exponential and filter limits. The recorded upstream positive theorem states these same two limits.",
+      "hypotheses": "The only asymptotic premise is convergence of the field cardinalities to infinity along the chosen filter.",
+      "nonvacuity": "An increasing sequence of prime field orders realizes the hypothesis, and restriction to prime powers is inherent in using finite fields.",
+      "quantifiers": "The proposition covers every filter-indexed family of finite fields whose orders tend to infinity, including sequences through prime powers.",
+      "scope_and_credit": "The comparison and the request for the constants belong to the original Open Problem Three. The common value is credited to the later Trureturing proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8d5636fef611dc2cb47b2b99a0dc4f73674626de40b0d5c5db1518870834ad51",
+  "repository": "lean4human/L4H-20261213-080231-CDE3-RandomProjectiveSamplesShareNonHittingMeanLimit",
+  "reviewer_operation": "site-review-0ut-5xQnAWiQmmw6rztklzyfFQzkex0eaE-0G6_9MGY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Open Problem Three asks first for the asymptotic mean for random projective sets with one more point than the field order, then for the same quantity on sets arising from functions. It also compares the constants. The frozen clauses account for the plane and external lines, each uniform law, the graph and its added point, and the two expectations after normalization. The Lean conjunction requires an explicit common limit for both models, with no added asymptotic premise beyond the field orders tending to infinity along the chosen filter. The article poses the spectrum-gap problem separately, and the later exact finite means are proof ingredients.",
+  "source_digest": "b97b3923e6e572b91faa29b3d477878fc2a22964958cc9ea43db06e9857bd5d2",
+  "target_id": "proposition"
+}
