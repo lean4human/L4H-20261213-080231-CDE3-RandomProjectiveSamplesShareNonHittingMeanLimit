@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $q$ be a prime power and write $\\mathrm{PG}(2,q)$ for the projective plane over $\\mathbb F_q$.",
+      "id": "projective-plane",
+      "lean_fragment": "  let Point (K : Type v) [Field K] := Projectivization K (Fin 3 → K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a point set $D$ in this plane, let $u_0(D)$ count the projective lines disjoint from $D$.",
+      "id": "external-lines",
+      "lean_fragment": "  let externalCount (K : Type v) [Field K] [Fintype (Point K)] (S : Finset (Point K)) : ℕ :=\n    ((Finset.univ : Finset (Point K)).filter\n      (fun l ↦ ∀ p ∈ S, ¬ Projectivization.orthogonal l p)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $D_q$ chosen uniformly from all subsets of $\\mathrm{PG}(2,q)$ with exactly $q+1$ points.",
+      "id": "point-sampling",
+      "lean_fragment": "  let pointMean (K : Type v) [Field K] [Fintype K] : ℚ := by\n    letI : Fintype (Point K) := Fintype.ofFinite _\n    exact uniformMean ↥((Finset.univ : Finset (Point K)).powersetCard (Fintype.card K + 1))\n      (fun sample ↦ externalCount K sample.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $S_f=\\{[x:f(x):1]\\mid x\\in\\mathbb F_q\\}\\cup\\{[0:1:0]\\}$",
+      "id": "function-graph",
+      "lean_fragment": "  let graphWithInfinity (K : Type v) [Field K] [Fintype K] (f : K → K) : Finset (Point K) := by\n    let affine (x y : K) : Point K := Projectivization.mk K ![x, y, 1] (by\n      intro h\n      have hz := congrFun h (2 : Fin 3)\n      simp at hz)\n    let verticalPoint : Point K := Projectivization.mk K ![0, 1, 0] (by\n      intro h\n      have hy := congrFun h (1 : Fin 3)\n      simp at hy)\n    have affineInjective : Function.Injective (fun p : K × K ↦ affine p.1 p.2) := by\n      intro p r h\n      simp only [affine] at h\n      obtain ⟨a, ha⟩ := (Projectivization.mk_eq_mk_iff' K _ _ _ _).mp h\n      have ha1 : a = 1 := by simpa using congrFun ha (2 : Fin 3)\n      rw [ha1, one_smul] at ha\n      exact Prod.ext (by simpa using (congrFun ha (0 : Fin 3)).symm)\n        (by simpa using (congrFun ha (1 : Fin 3)).symm)\n    exact insert verticalPoint (Finset.univ.map ⟨fun x ↦ affine x (f x),\n      fun x y h ↦ congrArg Prod.fst\n        (show (x, f x) = (y, f y) from affineInjective h)⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $f$ chosen uniformly from all functions $\\mathbb F_q\\to\\mathbb F_q$.",
+      "id": "function-sampling",
+      "lean_fragment": "  let functionMean (K : Type v) [Field K] [Fintype K] : ℚ := by\n    letI : Fintype (Point K) := Fintype.ofFinite _\n    exact uniformMean (K → K) (fun f ↦ externalCount K (graphWithInfinity K f))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first law is uniform on unordered sets of distinct points. The second law gives each of the $q^q$ functions the same probability.",
+      "id": "uniform-weighting",
+      "lean_fragment": "  let uniformMean (S : Type v) [Fintype S] (index : S → ℕ) : ℚ :=\n    ∑ s : S, (Fintype.card S : ℚ)⁻¹ * (index s : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both expectations count all projective lines. In the second model every vertical line and the line at infinity contain $[0:1:0]$.",
+      "id": "lines-through-infinity-point",
+      "lean_fragment": "    let verticalPoint : Point K := Projectivization.mk K ![0, 1, 0] (by\n      intro h\n      have hy := congrFun h (1 : Fin 3)\n      simp at hy)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "As $q\\to\\infty$ through prime powers, do $\\mathbb E[u_0(D_q)]/\\binom{q}{2}$ and $\\mathbb E[u_0(S_f)]/\\binom{q}{2}$ converge? Determine the limiting constant for each model and whether the constants agree.",
+      "id": "normalized-limits",
+      "lean_fragment": "  let normalize (q : ℕ) (mean : ℚ) : ℝ :=\n    (mean : ℝ) / ((q : ℝ) * ((q : ℝ) - 1) / 2)\n  exact ∀ (ι : Type u) (l : Filter ι) (F : ι → Type v)\n      [∀ i, Field (F i)] [∀ i, Fintype (F i)],\n    Filter.Tendsto (fun i ↦ Fintype.card (F i)) l Filter.atTop →\n      Filter.Tendsto (fun i ↦ normalize (Fintype.card (F i)) (pointMean (F i)))\n        l (𝓝 (2 / Real.exp 1)) ∧\n      Filter.Tendsto (fun i ↦ normalize (Fintype.card (F i)) (functionMean (F i)))\n        l (𝓝 (2 / Real.exp 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-995ddc17120b77a7aad626b4accc8698cbd28532",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition gives the two leading constants explicitly. In both uniform models the mean divided by half the product of the field order and its predecessor tends to twice the reciprocal of the base of the natural logarithm.",
+      "credit": "Sophie Huczynska, Lukas Klawuhn, and Maura B. Paterson posed both sampling questions in Open Problem Three. Trureturing supplied the later formal proof of both limits. Li and Pott introduced the underlying intersection distribution and non-hitting index.",
+      "motivation": "The authors report that the mean number of external lines in their random point sets was about three quarters of the maximal count. They ask for the leading constant and whether uniform functions give the same constant.",
+      "statement": "Let $q$ be a prime power and write $\\mathrm{PG}(2,q)$ for the projective plane over $\\mathbb F_q$. For a point set $D$ in this plane, let $u_0(D)$ count the projective lines disjoint from $D$.\n\nConsider two random samples:\n\n1. A set $D_q$ chosen uniformly from all subsets of $\\mathrm{PG}(2,q)$ with exactly $q+1$ points.\n2. The set $S_f=\\{[x:f(x):1]\\mid x\\in\\mathbb F_q\\}\\cup\\{[0:1:0]\\}$, with $f$ chosen uniformly from all functions $\\mathbb F_q\\to\\mathbb F_q$.\n\nAs $q\\to\\infty$ through prime powers, do $\\mathbb E[u_0(D_q)]/\\binom{q}{2}$ and $\\mathbb E[u_0(S_f)]/\\binom{q}{2}$ converge? Determine the limiting constant for each model and whether the constants agree.",
+      "title": "Asymptotic mean non-hitting indices in finite projective planes"
+    },
+    "zh": {
+      "contribution": "冻结命题明确给出两种均匀抽样的极限。各自的期望除以域的阶与其前一个整数的乘积的一半，所得极限均为自然对数底数的倒数的两倍。",
+      "credit": "Sophie Huczynska、Lukas Klawuhn 和 Maura B. Paterson 在开放问题三提出了两种抽样问题。Trureturing 后来给出两个极限的形式化证明。相关的相交分布与不相交指数概念由 Li 和 Pott 引入。",
+      "motivation": "原作者通过随机点集实验观察到，外部直线的平均条数约为最大可能条数的四分之三。他们询问归一化后的极限常数，并比较均匀抽取函数所得的极限。",
+      "statement": "设 $q$ 为素数幂，记 $\\mathrm{PG}(2,q)$ 为有限域 $\\mathbb F_q$ 上的射影平面。对该平面中的点集 $D$，以 $u_0(D)$ 表示与 $D$ 不相交的射影直线条数。\n\n考虑两种随机抽样：\n\n1. 从 $\\mathrm{PG}(2,q)$ 中恰含 $q+1$ 个点的所有子集中均匀抽取点集 $D_q$。\n2. 从所有函数 $\\mathbb F_q\\to\\mathbb F_q$ 中均匀抽取 $f$，取点集 $S_f=\\{[x:f(x):1]\\mid x\\in\\mathbb F_q\\}\\cup\\{[0:1:0]\\}$。\n\n在素数幂范围内令 $q\\to\\infty$。$\\mathbb E[u_0(D_q)]/\\binom{q}{2}$ 与 $\\mathbb E[u_0(S_f)]/\\binom{q}{2}$ 是否收敛？求出两种模型各自的极限常数，并确定二者是否相同。",
+      "title": "有限射影平面中不相交指数的渐近均值"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-080231-CDE3-RandomProjectiveSamplesShareNonHittingMeanLimit",
+  "review_scope": {
+    "boundary_cases": "Every finite field has order at least two, so normalization is positive even at the smallest field. The adjoined point lies on every vertical line and on the line at infinity, so none of those lines is external in the function model.",
+    "correspondence": {
+      "conclusion": "Both normalized real expectations tend to twice the reciprocal of the base of the natural logarithm. This gives existence, the actual value, and equality of the two constants.",
+      "correspondence": "Homogeneous coefficient classes represent projective lines. Orthogonality expresses incidence, the two finite sample types carry equal weights, and normalization divides by half the product of the field order and its predecessor before taking the real limits.",
+      "definitions": "Definitions One dot Three and One dot Four count all projective lines missing the sample. The graph construction on the same page adds the point common to vertical lines, which also lies on the line at infinity.",
+      "hypotheses": "The prime-power parameter is the order of a finite field. The first sample is uniform over unordered sets of the prescribed size and the second over every function of the field into itself. Only families with orders tending to infinity enter the limit.",
+      "reviewer": "site-review-0ut-5xQnAWiQmmw6rztklzyfFQzkex0eaE-0G6_9MGY",
+      "scope": "The target covers both sampling models and their comparison in Open Problem Three. The question about gaps at the top of the spectrum is Open Problem Two. The finite mean identities occur in the later proof.",
+      "source_statement": "Open Problem Three in Section Five of the version dated October thirty-first, 2025 asks for the limiting constant for random point sets, repeats the question for function graphs, and asks whether the constants coincide."
+    },
+    "dependencies": "The frozen target imports Mathlib for projectivization, finite sets and sums, and real limits. Its source meaning follows from the paper's geometric definitions. The fixed Trureturing declaration is separate evidence for the positive proof direction.",
+    "domains": "The two type universes accommodate an index type and the finite fields, respectively. Each field supplies a projective plane of points and homogeneous line equations, and a function model with the same field as domain and codomain.",
+    "nonvacuity": "The projective plane has more points than a prescribed point sample needs. Constant functions give samples in the second law. A family of prime fields of increasing orders gives a nonvacuous instance of the limit.",
+    "preparer": "site-publication-995ddc17120b77a7aad626b4accc8698cbd28532",
+    "reviewer": "site-review-0ut-5xQnAWiQmmw6rztklzyfFQzkex0eaE-0G6_9MGY",
+    "source_sha256": "b97b3923e6e572b91faa29b3d477878fc2a22964958cc9ea43db06e9857bd5d2",
+    "target_digest": "a0887df7decdd9ab806fa83d4b81e600ab7a06a8fcd65349a7c8a8c535861f00"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sophie Huczynska",
+      "Lukas Klawuhn",
+      "Maura B. Paterson"
+    ],
+    "locator": "Section Five, Open Problem Three, page thirty-four.",
+    "path": "README.md",
+    "prior_credit": "Sophie Huczynska, Lukas Klawuhn, and Maura B. Paterson posed both sampling questions and suggested a common constant. Trureturing proved the exact means and the common limit, twice the reciprocal of Euler’s number.",
+    "revision": "995ddc17120b77a7aad626b4accc8698cbd28532",
+    "sha256": "b97b3923e6e572b91faa29b3d477878fc2a22964958cc9ea43db06e9857bd5d2"
+  },
+  "source_digest": "b97b3923e6e572b91faa29b3d477878fc2a22964958cc9ea43db06e9857bd5d2",
+  "sources": {
+    "README.md": {
+      "sha256": "b97b3923e6e572b91faa29b3d477878fc2a22964958cc9ea43db06e9857bd5d2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Topology\n\nuniverse u v\n\nnoncomputable def wishpool_target_prop : Prop := by\n  classical\n  let Point (K : Type v) [Field K] := Projectivization K (Fin 3 → K)\n  let externalCount (K : Type v) [Field K] [Fintype (Point K)] (S : Finset (Point K)) : ℕ :=\n    ((Finset.univ : Finset (Point K)).filter\n      (fun l ↦ ∀ p ∈ S, ¬ Projectivization.orthogonal l p)).card\n  let uniformMean (S : Type v) [Fintype S] (index : S → ℕ) : ℚ :=\n    ∑ s : S, (Fintype.card S : ℚ)⁻¹ * (index s : ℚ)\n  let graphWithInfinity (K : Type v) [Field K] [Fintype K] (f : K → K) : Finset (Point K) := by\n    let affine (x y : K) : Point K := Projectivization.mk K ![x, y, 1] (by\n      intro h\n      have hz := congrFun h (2 : Fin 3)\n      simp at hz)\n    let verticalPoint : Point K := Projectivization.mk K ![0, 1, 0] (by\n      intro h\n      have hy := congrFun h (1 : Fin 3)\n      simp at hy)\n    have affineInjective : Function.Injective (fun p : K × K ↦ affine p.1 p.2) := by\n      intro p r h\n      simp only [affine] at h\n      obtain ⟨a, ha⟩ := (Projectivization.mk_eq_mk_iff' K _ _ _ _).mp h\n      have ha1 : a = 1 := by simpa using congrFun ha (2 : Fin 3)\n      rw [ha1, one_smul] at ha\n      exact Prod.ext (by simpa using (congrFun ha (0 : Fin 3)).symm)\n        (by simpa using (congrFun ha (1 : Fin 3)).symm)\n    exact insert verticalPoint (Finset.univ.map ⟨fun x ↦ affine x (f x),\n      fun x y h ↦ congrArg Prod.fst\n        (show (x, f x) = (y, f y) from affineInjective h)⟩)\n  let pointMean (K : Type v) [Field K] [Fintype K] : ℚ := by\n    letI : Fintype (Point K) := Fintype.ofFinite _\n    exact uniformMean ↥((Finset.univ : Finset (Point K)).powersetCard (Fintype.card K + 1))\n      (fun sample ↦ externalCount K sample.val)\n  let functionMean (K : Type v) [Field K] [Fintype K] : ℚ := by\n    letI : Fintype (Point K) := Fintype.ofFinite _\n    exact uniformMean (K → K) (fun f ↦ externalCount K (graphWithInfinity K f))\n  let normalize (q : ℕ) (mean : ℚ) : ℝ :=\n    (mean : ℝ) / ((q : ℝ) * ((q : ℝ) - 1) / 2)\n  exact ∀ (ι : Type u) (l : Filter ι) (F : ι → Type v)\n      [∀ i, Field (F i)] [∀ i, Fintype (F i)],\n    Filter.Tendsto (fun i ↦ Fintype.card (F i)) l Filter.atTop →\n      Filter.Tendsto (fun i ↦ normalize (Fintype.card (F i)) (pointMean (F i)))\n        l (𝓝 (2 / Real.exp 1)) ∧\n      Filter.Tendsto (fun i ↦ normalize (Fintype.card (F i)) (functionMean (F i)))\n        l (𝓝 (2 / Real.exp 1))\n",
+    "state": "preparing",
+    "target_digest": "a0887df7decdd9ab806fa83d4b81e600ab7a06a8fcd65349a7c8a8c535861f00"
+  },
+  "target_id": "proposition"
+}
